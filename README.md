@@ -48,6 +48,7 @@ n8n (Docker + Caddy + PostgreSQL)
 
 ## Documentation
 
+- [Infrastructure VPS](docs/infrastructure.md)
 - [Architecture detaillee](docs/architecture.md)
 - [Configuration](docs/configuration.md)
 - [Microsoft Azure / Outlook](docs/azure-outlook.md)
@@ -56,3 +57,9 @@ n8n (Docker + Caddy + PostgreSQL)
 - [Bot Telegram](docs/bot-telegram.md)
 - [Maintenance et operations](docs/maintenance.md)
 - [Pieges connus](docs/pieges-connus.md)
+
+## Fichiers de reference
+
+- `config/CLAUDE_global.md` — System prompt du bot (personnalite NowBot)
+- `scripts/outlook-token-check.sh` — Cron de refresh token Outlook
+- `scripts/outlook-device-auth.py` — Re-authentification manuelle Azure

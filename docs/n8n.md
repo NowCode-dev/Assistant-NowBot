@@ -38,8 +38,31 @@ Ces workflows ont ete desactives car redondants avec l'architecture unifiee (MCP
 
 | Workflow | ID n8n | Role |
 |---|---|---|
-| Assistant M365 - Telegram | `hcQPQHow9rNH0iA6` | Ancien assistant M365 |
-| Telegram M365 Commands | `3L5PKLWKaod1FUJB` | Anciennes commandes M365 |
+| AI Agent M365 | `hcQPQHow9rNH0iA6` | GPT-4o-mini AI agent avec 6 outils M365 |
+| Telegram M365 Commands | `3L5PKLWKaod1FUJB` | Commandes M365 via webhook |
+
+## Webhooks n8n
+
+| Endpoint | Workflow | Usage |
+|---|---|---|
+| `POST /webhook/telegram-m365` | Telegram M365 Commands | Body: `{"command":"mail\|todo\|cal\|briefing"}` |
+| `POST /webhook/m365-assistant` | AI Agent M365 | Body: `{"message":"free text"}` |
+
+## Azure AD App pour n8n
+
+L'app Azure utilisee par n8n est **differente** de celle du MCP Outlook :
+
+- **Nom** : n8n NowCode
+- **Client ID** : `61e3394e-7134-4caf-ab10-ece18fb1aae0`
+- **Client Secret** : expire mars 2028
+- **Permissions** : Outlook OAuth2 + To Do OAuth2
+
+## Workflow marketing (local)
+
+Un workflow de veille/posts reseaux sociaux existe en local :
+- **Fichier** : `/mnt/data/projects/n8n/workflow_marketing_nowcode.json`
+- **Role** : Scrape 5 flux RSS, genere des posts LinkedIn + Instagram via Claude
+- **Frequence** : Toutes les 6h
 
 ## Commandes
 
