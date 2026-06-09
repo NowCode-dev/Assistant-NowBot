@@ -68,9 +68,16 @@ sudo systemctl restart claude-telegram
 
 ## Mise a jour MCP Outlook
 
+> ⚠️ **NE PAS** faire `npm update -g outlook-mcp` : on utilise un **fork vendorise**
+> (`vendor/outlook-mcp/`, version `2.4.2-nowcode.1`) qui corrige le bug de recherche
+> mail. Un `update` depuis npm ecraserait le fork et reintroduirait le bug.
+> Procedure de mise a jour du fork : voir `vendor/outlook-mcp/FORK.md`.
+
 ```bash
-sudo npm update -g outlook-mcp
-sudo systemctl restart claude-telegram
+# Installer / mettre a jour depuis le fork vendorise (sur le VPS)
+cd ~/assistant-bot
+sudo npm install -g ./vendor/outlook-mcp
+sudo systemctl restart assistant.service
 ```
 
 ## Mise a jour MCP Odoo

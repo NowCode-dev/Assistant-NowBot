@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "outlook-mcp": {
+      "command": "npx",
+      "args": ["outlook-mcp"],
+      "env": {
+        "MS_CLIENT_ID": "your-azure-client-id-here",
+        "MS_CLIENT_SECRET": "your-azure-client-secret-here",
+        "USE_TEST_MODE": "false"
+      }
+    }
+  }
+}
